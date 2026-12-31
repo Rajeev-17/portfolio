@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-label="Hi! I'm Rajeev Singh. MERN Stack Developer and AI Builder.">
+  <style>
+    text { font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+    .hi { font-size: 62px; font-weight: 700; fill: #fafafa; opacity: 0; animation: hi 12s infinite; }
+    .hi:nth-child(1) { animation-delay: 0s; }
+    .hi:nth-child(2) { animation-delay: 2s; }
+    .hi:nth-child(3) { animation-delay: 4s; }
+    .hi:nth-child(4) { animation-delay: 6s; }
+    .hi:nth-child(5) { animation-delay: 8s; }
+    .hi:nth-child(6) { animation-delay: 10s; }
+    @keyframes hi {
+      0% { opacity: 0; transform: translateY(18px); }
+      3%, 13.5% { opacity: 1; transform: none; }
+      16.6%, 100% { opacity: 0; transform: translateY(-18px); }
+    }
+    .name { font-size: 96px; font-weight: 800; letter-spacing: -3px; }
+    .split { mix-blend-mode: screen; }
+    .r { fill: #ff2a2a; animation: left 6s ease-in-out infinite; }
+    .g { fill: #2aff2a; }
+    .b { fill: #2a2aff; animation: right 6s ease-in-out infinite; }
+    @keyframes left { 0%, 55%, 100% { transform: none; } 72% { transform: translateX(-9px); } }
+    @keyframes right { 0%, 55%, 100% { transform: none; } 72% { transform: translateX(9px); } }
+    .blob { animation: drift 14s ease-in-out infinite alternate; }
+    .blob.two { animation-duration: 19s; animation-direction: alternate-reverse; }
+    .blob.three { animation-duration: 23s; }
+    @keyframes drift { from { transform: translate(-50px, 24px); } to { transform: translate(60px, -30px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .hi, .r, .b, .blob { animation: none; }
+      .hi:nth-child(1) { opacity: 1; }
+    }
+  </style>
+  <defs>
+    <clipPath id="card"><rect width="1280" height="420" rx="28" /></clipPath>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="70" /></filter>
+    <linearGradient id="veil"><stop offset=".3" stop-color="#050505" /><stop offset="1" stop-color="#050505" stop-opacity=".1" /></linearGradient>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1280" height="420" fill="#050505" />
+    <g filter="url(#soft)" opacity=".85">
+      <circle class="blob" cx="850" cy="90" r="120" fill="#84cc16" />
+      <circle class="blob two" cx="1110" cy="60" r="130" fill="#f97316" />
+      <circle class="blob three" cx="1180" cy="330" r="140" fill="#ec4899" />
+      <circle class="blob two" cx="880" cy="370" r="120" fill="#22d3ee" />
+    </g>
+    <rect width="1280" height="420" fill="url(#veil)" />
+    <g>
+      <text class="hi" x="80" y="140">Hi!</text>
+      <text class="hi" x="80" y="140">Hola!</text>
+      <text class="hi" x="80" y="140">Bonjour!</text>
+      <text class="hi" x="80" y="140">你好!</text>
+      <text class="hi" x="80" y="140">こんにちは!</text>
+      <text class="hi" x="80" y="140">नमस्ते!</text>
+    </g>
+    <g style="isolation:isolate">
+      <text class="name split r" x="76" y="246">I'm Rajeev Singh</text>
+      <text class="name split g" x="76" y="246">I'm Rajeev Singh</text>
+      <text class="name split b" x="76" y="246">I'm Rajeev Singh</text>
+    </g>
+    <text x="80" y="316" font-size="30" fill="#c4c4cc">MERN Stack Developer and AI Builder</text>
+  </g>
+</svg>
