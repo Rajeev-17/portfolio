@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-page: rgb(234 235 229);
+  --color-link: #7ba702;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.75rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-4xl: 2rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 3.5rem;
+}
+
+@layer base {
+  html { scrollbar-gutter: stable; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-link); outline-offset: 3px; }
+}
+
+/* ---------- Page entrance: blur-in page, then blocks rise one by one ---------- */
+@keyframes page-enter { 0% { opacity: 0; filter: blur(8px); } }
+@keyframes block-fade { 0% { opacity: 0; } }
+@keyframes block-rise { 0% { transform: translateY(16px); } }
+
+.page-enter {
+  --enter-spring: cubic-bezier(0.25, 0.8, 0.3, 1);
+  animation: page-enter 0.7s ease-out backwards;
+}
+@supports (animation-timing-function: linear(0, 1)) {
+  .page-enter {
+    --enter-spring: linear(0, 0.058, 0.18, 0.321, 0.455, 0.573, 0.671, 0.75, 0.812, 0.86, 0.897, 0.924, 0.944, 0.96, 0.971, 0.979, 0.985, 0.989, 0.992, 0.994, 0.996, 0.997, 0.998, 0.999, 1);
+  }
+}
+.page-enter .enter-group > * {
+  --enter-delay: calc(var(--enter-base, 0s) + var(--enter-step, 8) * 0.08s);
+  animation:
+    block-fade 0.7s ease-out var(--enter-delay) backwards,
+    block-rise 1.4s var(--enter-spring) var(--enter-delay) backwards;
+}
+/* A wrapper that holds another group lets its children do the moving. */
+.page-enter .enter-group > :is(.enter-group, :has(.enter-group)) { animation: none; }
+.enter-group > :nth-child(1) { --enter-step: 0; }
+.enter-group > :nth-child(2) { --enter-step: 1; }
+.enter-group > :nth-child(3) { --enter-step: 2; }
+.enter-group > :nth-child(4) { --enter-step: 3; }
+.enter-group > :nth-child(5) { --enter-step: 4; }
+.enter-group > :nth-child(6) { --enter-step: 5; }
+.enter-group > :nth-child(7) { --enter-step: 6; }
+.enter-group > :nth-child(8) { --enter-step: 7; }
+
+/* ---------- Project cards: hover wash tinted by the thumbnail ---------- */
+.card-tint {
+  background-color: color-mix(in srgb, var(--card-tint, #71717a) 13%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.05, 0, 0, 1);
+}
+.dark .card-tint { background-color: color-mix(in srgb, var(--card-tint, #71717a) 20%, transparent); }
+.group:hover > .card-tint { opacity: 1; }
+
+/* ---------- Long-form text ---------- */
+.prose { color: #52525b; line-height: 1.75rem; }
+.prose > * + * { margin-top: 1.75rem; }
+.prose h2, .prose h3, .prose strong { color: #18181b; font-weight: 600; }
+.prose h2 { font-size: 1.25rem; margin-top: 5rem; }
+.prose h3 { font-size: 1rem; margin-top: 4rem; }
+.prose h2 + *, .prose h3 + * { margin-top: 1rem; }
+.prose > :first-child { margin-top: 0; }
+.prose a { color: var(--color-link); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(123 167 2 / 0.3); transition: text-decoration-color 0.15s; }
+.prose a:hover { text-decoration-color: var(--color-link); }
+.prose ul { list-style: disc; padding-left: 1.5rem; }
+.prose li + li { margin-top: 0.75rem; }
+.prose li::marker { color: #a1a1aa; }
+.prose blockquote { border-left: 2px solid #e4e4e7; padding-left: 1.5rem; font-style: italic; }
+.dark .prose { color: #a1a1aa; }
+.dark .prose :is(h2, h3, strong) { color: #e4e4e7; }
+.dark .prose blockquote { border-color: #71717a; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .page-enter .enter-group > * { animation: none; }
+  *, ::before, ::after { transition-duration: 0.01ms !important; }
+}
